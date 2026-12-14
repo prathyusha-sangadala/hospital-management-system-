@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+        }
+        .card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 480px;
+        }
+        h1 { margin: 0 0 0.4rem; font-size: 1.5rem; color: #0f172a; }
+        p { margin: 0 0 1.4rem; color: #475569; font-size: 0.95rem; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+        input, select {
+            width: 100%;
+            padding: 0.7rem;
+            margin-bottom: 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            background: #fff;
+        }
+        .row { display: flex; gap: 0.75rem; }
+        .row > div { flex: 1; }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0284c7;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #0369a1; }
+        .link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: #0284c7;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Hospital Management System</h1>
+        <p>Register patient admissions, assign doctors, and manage outpatient appointments.</p>
+        <form action="patients" method="post">
+            <div class="row">
+                <div style="flex: 2;">
+                    <label for="patientName">Patient Name</label>
+                    <input type="text" id="patientName" name="patientName" placeholder="e.g., Ramesh Kumar" required>
+                </div>
+                <div style="flex: 1;">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" min="1" max="120" placeholder="32" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label for="department">Department</label>
+                    <select id="department" name="department" required>
+                        <option value="General Medicine">General Medicine</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                        <option value="Neurology">Neurology</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="appointmentDate">Appointment Date</label>
+                    <input type="date" id="appointmentDate" name="appointmentDate" required>
+                </div>
+            </div>
+
+            <label for="doctor">Assigned Doctor</label>
+            <input type="text" id="doctor" name="doctor" placeholder="e.g., Dr. Ananya Rao" required>
+
+            <label for="symptoms">Symptoms / Visit Reason</label>
+            <input type="text" id="symptoms" name="symptoms" placeholder="e.g., Fever & Routine Checkup" required>
+
+            <button type="submit">Register Patient &amp; Book</button>
+        </form>
+        <a class="link" href="patients">View Patient &amp; Appointment Dashboard &rarr;</a>
+    </div>
+</body>
+</html>
